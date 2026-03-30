@@ -17,16 +17,25 @@ import { SeedModule } from './seed/seed.module';
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
-      useFactory: (config: ConfigService) => ({
-        type: 'postgres',
-        host: config.get<string>('DATABASE_HOST', 'localhost'),
-        port: config.get<number>('DATABASE_PORT', 5432),
-        username: config.get<string>('DATABASE_USER', 'remoteops'),
-        password: config.get<string>('DATABASE_PASSWORD', 'remoteops'),
-        database: config.get<string>('DATABASE_NAME', 'remoteops'),
-        autoLoadEntities: true,
-        synchronize: true,
-      }),
+      useFactory: (config: ConfigService) => {
+        const databaseUrl = config.get<string>('DATABASE_URL');
+        const base = {
+          type: 'postgres' as const,
+          autoLoadEntities: true,
+          synchronize: true,
+        };
+        if (databaseUrl?.trim()) {
+          return { ...base, url: databaseUrl.trim() };
+        }
+        return {
+          ...base,
+          host: config.get<string>('DATABASE_HOST', 'localhost'),
+          port: config.get<number>('DATABASE_PORT', 5432),
+          username: config.get<string>('DATABASE_USER', 'remoteops'),
+          password: config.get<string>('DATABASE_PASSWORD', 'remoteops'),
+          database: config.get<string>('DATABASE_NAME', 'remoteops'),
+        };
+      },
       inject: [ConfigService],
     }),
     PresenceModule,

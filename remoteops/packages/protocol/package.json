@@ -1,0 +1,23 @@
+{
+  "name": "@remoteops/protocol",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@remoteops/shared-types": "*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0"
+  }
+}

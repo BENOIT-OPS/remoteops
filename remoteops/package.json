@@ -1,0 +1,23 @@
+{
+  "name": "remoteops",
+  "private": true,
+  "description": "RemoteOps monorepo — console technicien, agent Windows, API, relais signaling",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "dev:api": "npm run start:dev -w @remoteops/api-server",
+    "dev:relay": "npm run dev -w @remoteops/relay-server",
+    "dev:desktop": "npm run dev -w @remoteops/technician-desktop",
+    "dev:admin": "npm run dev -w @remoteops/admin-web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

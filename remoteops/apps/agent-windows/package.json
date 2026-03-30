@@ -1,0 +1,9 @@
+{
+  "name": "@remoteops/agent-windows",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Service Windows (agent) — à implémenter en .NET Worker Service ou Node embarqué",
+  "scripts": {
+    "note": "echo Implémenter le service via Visual Studio / winsw / sc create — voir README dans ce dossier"
+  }
+}

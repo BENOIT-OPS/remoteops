@@ -1,0 +1,21 @@
+Agent RemoteOps (Go)
+====================
+
+Prérequis : Go 1.22+ (https://go.dev/dl/)
+
+  cd apps/agent-go
+  go mod tidy
+  go build -o remoteops-agent.exe .
+
+Variables d'environnement (alignées sur services/api-server/.env) :
+
+  set REMOTEOPS_API=http://localhost:3000
+  set REMOTEOPS_ENROLLMENT_KEY=dev-enroll-key-change-in-production
+  set REMOTEOPS_OS=Windows 11   (optionnel)
+
+Puis lancez remoteops-agent.exe. L'agent :
+  1) POST /agents/enroll
+  2) WebSocket /ws/agent?token=...
+  3) heartbeat JSON {"type":"heartbeat"} toutes les 20 s
+
+Le binaire peut servir de base pour un service Windows (NSSM, winsw, etc.).

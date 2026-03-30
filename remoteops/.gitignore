@@ -1,0 +1,12 @@
+node_modules/
+**/remoteops-agent.exe
+**/agent-go/*.exe
+
+dist/
+dist-electron/
+out/
+*.log
+.env
+.env.*
+coverage/
+.nest/

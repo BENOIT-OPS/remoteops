@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: remoteops
+      POSTGRES_PASSWORD: remoteops
+      POSTGRES_DB: remoteops
+    ports:
+      - '5432:5432'
+    volumes:
+      - remoteops_pg:/var/lib/postgresql/data
+
+volumes:
+  remoteops_pg:

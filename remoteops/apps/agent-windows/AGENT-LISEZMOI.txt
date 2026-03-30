@@ -1,0 +1,16 @@
+Agent Windows — RemoteOps
+==========================
+
+Rôle attendu :
+- Service système (démarrage automatique) maintenant un canal TLS/WebSocket vers relay-server.
+- Enregistrement de la machine auprès de api-server (token / clé d’installation).
+- Boucle heartbeat, prise en main (capture écran / entrées), transfert fichiers, commandes.
+
+Implémentation typique :
+- .NET 8+ Worker Service + named pipes ou WebView2 pour UX consentement.
+- MSI / exe d’installation signé ; stockage config sous ProgramData.
+
+Ce dépôt ne contient ici qu’un placeholder pour garder l’arborescence monorepo.
+
+Agent minimal opérationuel : voir ../agent-go/ (Go, enrôlement + WebSocket présence).
+Pour un vrai service Windows natif, portez la même logique en .NET Worker Service.

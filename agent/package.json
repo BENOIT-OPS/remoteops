@@ -1,0 +1,21 @@
+{
+  "name": "connecwise-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent léger Socket.IO → dashboard machines",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "pkg:win": "pkg index.js --targets node18-win-x64 --output dist/connecwise-agent.exe --compress GZip",
+    "pkg:linux": "pkg index.js --targets node18-linux-x64 --output dist/connecwise-agent --compress GZip"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "targets": ["node18-win-x64"]
+  }
+}

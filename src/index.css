@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Thème sombre type console enterprise — variables compatibles shadcn */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Fond très sombre, accents cyan/bleu technique */
+  --background: 222 47% 6%;
+  --foreground: 210 40% 96%;
+  --card: 222 41% 8%;
+  --card-foreground: 210 40% 96%;
+  --popover: 222 41% 9%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 187 85% 43%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 217 19% 16%;
+  --secondary-foreground: 210 40% 92%;
+  --muted: 217 19% 14%;
+  --muted-foreground: 215 16% 58%;
+  --accent: 217 19% 18%;
+  --accent-foreground: 210 40% 96%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 217 19% 16%;
+  --input: 217 19% 16%;
+  --ring: 187 85% 43%;
+  --sidebar: 222 44% 5%;
+  --sidebar-foreground: 210 30% 88%;
+  --sidebar-border: 217 19% 14%;
+  --sidebar-accent: 217 19% 12%;
+  --success: 142 76% 36%;
+  --warning: 38 92% 50%;
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+/* Animations légères (équivalent partiel tailwindcss-animate pour modals / toasts) */
+@keyframes ro-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ro-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@utility animate-in {
+  animation: ro-enter 0.2s ease-out both;
+}
+
+@utility fade-in-0 {
+  animation: ro-fade-in 0.2s ease-out both;
+}
+
+@utility slide-in-from-bottom-4 {
+  animation: ro-enter 0.25s ease-out both;
+}
